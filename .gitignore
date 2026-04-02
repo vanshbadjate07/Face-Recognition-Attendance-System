@@ -1,0 +1,37 @@
+# Virtual environment
+venv/
+.venv/
+
+# Dataset images (face images)
+dataset/
+
+# Database
+instance/
+
+# Encodings (generated file)
+encodings.pickle
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env

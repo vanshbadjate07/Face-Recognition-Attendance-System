@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css?v=3">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="background-mesh"></div>
+
+    <div class="app-container">
+
+        <!-- LOGIN SECTION -->
+        <section id="login-section" class="glass-panel active fade-in">
+            <div class="login-header">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <h1>Smart Attendance</h1>
+                <p>Select your role to continue</p>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('student')">Student</button>
+                <button class="tab-btn" onclick="switchTab('staff')">Staff</button>
+            </div>
+
+            <!-- STUDENT LOGIN -->
+            <div id="student-login-form" class="form-wrapper">
+                <form id="form-student-login">
+                    <div class="input-group">
+                        <i class="fa-solid fa-id-card"></i>
+                        <input type="text" id="student-prn" placeholder="Enter PRN / Roll No" required
+                            autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="student-pass" placeholder="Password (Use PRN)" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        Login as Student <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- STAFF LOGIN -->
+            <div id="staff-login-form" class="form-wrapper hidden">
+                <form id="form-staff-login">
+                    <div class="input-group">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <input type="text" id="staff-username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="staff-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login Details</button>
+                    <p class="switch-link" id="show-register">New Staff? Create Account</p>
+                </form>
+            </div>
+
+            <!-- STAFF REGISTER -->
+            <div id="staff-register-form" class="form-wrapper hidden">
+                <form id="form-staff-register">
+                    <div class="input-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="reg-name" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <input type="text" id="reg-username" placeholder="Choose Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="reg-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Register Staff</button>
+                    <p class="switch-link" id="show-login">Back to Login</p>
+                </form>
+            </div>
+
+            <div id="login-feedback" class="feedback-msg"></div>
+        </section>
+
+        <!-- PROFESSOR DASHBOARD -->
+        <section id="prof-section" class="glass-panel hidden">
+            <header>
+                <div class="brand">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span id="prof-name-display">Professor</span>
+                </div>
+                <button id="prof-logout" class="btn-icon" title="Logout"><i class="fa-solid fa-power-off"></i></button>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Control Card -->
+                <div class="card control-card">
+                    <h3><i class="fa-regular fa-clock"></i> New Session Configuration</h3>
+
+                    <div class="slot-selector-container">
+                        <label class="section-label">Session Date:</label>
+                        <div class="input-group">
+                            <i class="fa-regular fa-calendar" style="z-index: 5;"></i>
+                            <input type="date" id="session-date" class="date-input" style="padding-left: 45px;">
+                        </div>
+
+                        <label class="section-label mt-4">Select Time Slots:</label>
+                        <div class="slot-grid">
+                            <label class="slot-checkbox-label">
+                                <input type="checkbox" class="slot-checkbox" value="10:00 - 10:55">
+                                <span>10:00 - 10:55</span>
+                            </label>
+                            <label class="slot-checkbox-label">
+                                <input type="checkbox" class="slot-checkbox" value="10:55 - 11:50">
+                                <span>10:55 - 11:50</span>
+                            </label>
+                            <label class="slot-checkbox-label">
+                                <input type="checkbox" class="slot-checkbox" value="12:30 - 01:30">
+                                <span>12:30 - 01:30</span>
+                            </label>
+                            <label class="slot-checkbox-label">
+                                <input type="checkbox" class="slot-checkbox" value="01:30 - 02:30">
+                                <span>01:30 - 02:30</span>
+                            </label>
+                            <label class="slot-checkbox-label">
+                                <input type="checkbox" class="slot-checkbox" value="02:50 - 03:50">
+                                <span>02:50 - 03:50</span>
+                            </label>
+                            <label class="slot-checkbox-label">
+                                <input type="checkbox" class="slot-checkbox" value="03:50 - 04:50">
+                                <span>03:50 - 04:50</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button id="start-session-btn" class="btn btn-action mt-4">
+                        <i class="fa-solid fa-play"></i> Launch Session
+                    </button>
+
+                    <div id="active-session-ui" class="hidden mt-4">
+                        <div class="code-box">
+                            <span class="code-label">SESSION CODE</span>
+                            <h1 id="session-code-display">000 000</h1>
+                        </div>
+                        <div class="live-stats">
+                            <div class="stat-bubble">
+                                <span id="live-count">0</span>
+                                <small>Present</small>
+                            </div>
+                            <div class="pulsing-dot"></div>
+                        </div>
+                        <button id="stop-session-btn" class="btn btn-danger wide">Stop Session</button>
+                    </div>
+
+                    <a id="export-link" href="#" target="_blank" class="btn btn-success hidden mt-4">
+                        <i class="fa-solid fa-file-csv"></i> Download Report
+                    </a>
+                </div>
+
+                <!-- History Card -->
+                <div class="card history-card">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent History</h3>
+                    <ul id="session-history-list" class="scroll-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- STUDENT DASHBOARD -->
+        <section id="student-section" class="glass-panel hidden center-content">
+            <header class="student-header">
+                <div class="brand">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span id="student-name-display">Student</span>
+                </div>
+                <button id="student-logout" class="btn-icon"><i class="fa-solid fa-power-off"></i></button>
+            </header>
+
+            <div class="student-flow">
+                <!-- Step 1: Code Input -->
+                <div id="join-panel">
+                    <h2>Join Class</h2>
+                    <p>Enter the 6-digit code provided by your professor.</p>
+                    <div class="code-input-wrapper">
+                        <input type="text" id="session-code-input" placeholder="000000" maxlength="6"
+                            autocomplete="off">
+                    </div>
+                    <button id="join-btn" class="btn btn-primary large">Next <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                    <div id="join-error" class="error-msg"></div>
+                </div>
+
+                <!-- Step 2: Camera verification -->
+                <div id="camera-panel" class="hidden">
+                    <div class="camera-container">
+                        <video id="video" autoplay playsinline class="mirrored"></video>
+                        <canvas id="canvas" class="hidden"></canvas>
+                        <div class="scan-overlay">
+                            <div class="scan-line"></div>
+                        </div>
+                    </div>
+                    <p id="camera-status" class="status-text">Align your face within the frame</p>
+                    <button id="mark-attendance-btn" class="btn btn-action large">
+                        <i class="fa-solid fa-camera"></i> Mark Attendance
+                    </button>
+                </div>
+
+                <!-- Step 3: Success -->
+                <div id="success-panel" class="hidden">
+                    <div class="checkmark-circle">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h2>Marked Present!</h2>
+                    <p>You can close this tab now.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+
+</html>
